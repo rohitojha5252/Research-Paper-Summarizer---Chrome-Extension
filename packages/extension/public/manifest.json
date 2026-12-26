@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Research Paper Summarizer",
+  "version": "1.0.0",
+  "description": "AI-powered research paper summarizer supporting arXiv, IEEE, ACM, Springer, Elsevier, ResearchGate, and PDFs",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://arxiv.org/*",
+    "https://*.arxiv.org/*",
+    "https://ieeexplore.ieee.org/*",
+    "https://dl.acm.org/*",
+    "https://link.springer.com/*",
+    "https://www.sciencedirect.com/*",
+    "https://www.researchgate.net/*",
+    "https://*.elsevier.com/*",
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_title": "Research Paper Summarizer"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://arxiv.org/abs/*",
+        "https://arxiv.org/pdf/*",
+        "https://arxiv.org/html/*",
+        "https://ieeexplore.ieee.org/document/*",
+        "https://dl.acm.org/doi/*",
+        "https://link.springer.com/article/*",
+        "https://link.springer.com/chapter/*",
+        "https://www.sciencedirect.com/science/article/*",
+        "https://www.researchgate.net/publication/*"
+      ],
+      "js": ["content/content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
